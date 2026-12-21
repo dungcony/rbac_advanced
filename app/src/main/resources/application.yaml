@@ -1,4 +1,123 @@
+# Cấu hình môi trường phát triển
+server:
+  # Cổng HTTP của máy chủ, mặc định là 8080
+  port: 8080
+  servlet:
+    # Đường dẫn truy cập của ứng dụng
+    context-path: /
+  tomcat:
+    # Mã hóa URI của tomcat
+    uri-encoding: UTF-8
+    # Số lượng yêu cầu xếp hàng sau khi đầy kết nối, mặc định là 100
+    accept-count: 1000
+    threads:
+      # Số luồng tối đa của tomcat, mặc định là 200
+      max: 800
+      # Số luồng khởi tạo ban đầu khi Tomcat khởi động, mặc định là 10
+      min-spare: 100
+
+# Cấu hình log
+logging:
+  level:
+    com.flower: debug
+    org.springframework: warn
+
+# Cấu hình người dùng
+user:
+  password:
+    # Số lần nhập sai mật khẩu tối đa
+    maxRetryCount: 5
+    # Thời gian khóa mật khẩu (mặc định 10 phút)
+    lockTime: 10
+
+# Cấu hình Spring
 spring:
+  # Thông tin tài nguyên
+  messages:
+    # Đường dẫn tệp tài nguyên đa ngôn ngữ (i18n)
+    basename: i18n/messages
   profiles:
-    active:
-      - dev
+    active: dev
+  # Tải lên tệp tin
+  servlet:
+    multipart:
+      # Kích thước tối đa của một tệp tin
+      max-file-size: 10MB
+      # Thiết lập tổng kích thước tệp tin tải lên tối đa
+      max-request-size: 20MB
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+  # Module dịch vụ
+  devtools:
+    restart:
+      # Công tắc hot reload (triển khai nóng)
+      enabled: true
+  data:
+    # Cấu hình redis
+    redis:
+      # Địa chỉ
+      host: localhost
+      # Cổng, mặc định là 6379
+      port: 6379
+      # Chỉ mục cơ sở dữ liệu
+      database: 0
+      # Mật khẩu
+      password:
+      # Thời gian chờ kết nối
+      timeout: 10s
+      lettuce:
+        pool:
+          # Số kết nối nhàn rỗi tối thiểu trong pool
+          min-idle: 0
+          # Số kết nối nhàn rỗi tối đa trong pool
+          max-idle: 8
+          # Số kết nối cơ sở dữ liệu tối đa của pool
+          max-active: 8
+          # Thời gian chờ tối đa khi pool bị chặn (giá trị âm nghĩa là không giới hạn)
+          max-wait: -1ms
+
+# Cấu hình token
+token:
+  # Định danh tùy chỉnh của token
+  header: Authorization
+  # Khóa bí mật của token
+  secret: abcdefghijklmnopqrstuvwxyz
+  # Thời hạn hiệu lực của token (mặc định 30 phút)
+  expireTime: 30
+
+# Plugin phân trang PageHelper
+pagehelper:
+  helperDialect: mysql
+  supportMethodsArguments: true
+  params: count=countSql
+
+# Cấu hình Springdoc
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    tags-sorter: alpha
+  group-configs:
+    - group: 'default'
+      display-name: 'dungcony'
+      paths-to-match: '/**'
+      packages-to-scan: com.flower.web.controller.tool
+
+# Cấu hình chống hotlink (chống đánh cắp liên kết)
+referer:
+  # Công tắc chống hotlink
+  enabled: false
+  # Danh sách tên miền được phép
+  allowed-domains: localhost,127.0.0.1
+
+# Chống tấn công XSS
+xss:
+  # Công tắc lọc
+  enabled: true
+  # Liên kết loại trừ (nhiều giá trị cách nhau bằng dấu phẩy)
+  excludes: /system/notice
+  # Liên kết khớp mẫu
+  urlPatterns: /system/*,/monitor/*,/tool/*
