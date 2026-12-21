@@ -18,8 +18,9 @@
 
     <modules>
         <module>common</module>
-        <module>user</module>
         <module>app</module>
+        <module>system</module>
+        <module>framework</module>
     </modules>
 
     <properties>
@@ -28,6 +29,7 @@
         <tomcat.version>11.0.29</tomcat.version>
         <fastjson.version>2.0.66</fastjson.version>
         <jwt.version>0.13.0</jwt.version>
+        <druid.version>1.2.28</druid.version>
     </properties>
 
     <!-- Khai báo version của các module nội bộ một lần, module khác dùng không cần ghi version -->
@@ -62,6 +64,14 @@
                 <scope>runtime</scope>
             </dependency>
 
+            <!-- Alibaba Database Connection Pool -->
+            <dependency>
+                <groupId>com.alibaba</groupId>
+                <artifactId>druid-spring-boot-4-starter</artifactId>
+                <version>${druid.version}</version>
+            </dependency>
+
+            <!--module của hệ thống-->
             <dependency>
                 <groupId>com.flower</groupId>
                 <artifactId>user</artifactId>
@@ -72,6 +82,17 @@
                 <artifactId>common</artifactId>
                 <version>${project.version}</version>
             </dependency>
+            <dependency>
+                <groupId>com.flower</groupId>
+                <artifactId>system</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.flower</groupId>
+                <artifactId>framework</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 
